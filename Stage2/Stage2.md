@@ -17,7 +17,7 @@ JOIN DEPARTMENT d ON e.DepartmentID = d.DepartmentID
 JOIN ROLE r ON e.RoleID = r.RoleID
 ORDER BY e.LastName, e.FirstName;
 
-![תוצאת שאילתה 1 ](Stage2\צילומי מסך\Query1.png)
+![תוצאת שאילתה 1 ](Screenshots/Query1.png)
 
 -- -------------------------------------------------------------------------
 -- 2. מסך שיבוץ ולוח זמנים מחלקתי
@@ -35,7 +35,7 @@ FROM SHIFT s
 JOIN DEPARTMENT d ON s.DepartmentID = d.DepartmentID
 ORDER BY s.ShiftDate DESC;
 
-![תוצאת שאילתה 2 ](Stage2\צילומי מסך\Query2.png)
+![תוצאת שאילתה 2 ](Screenshots/Query2.png)
 
 
 -- -------------------------------------------------------------------------
@@ -54,7 +54,7 @@ JOIN EMPLOYEETRAINING et ON e.EmployeeID = et.EmployeeID
 JOIN TRAININGCOURSE tc ON et.CourseID = tc.CourseID
 ORDER BY et.CompletionDate DESC;
 
-![תוצאת שאילתה 3 ](Stage2\צילומי מסך\Query3.png)
+![תוצאת שאילתה 3 ](Screenshots/Query3.png)
 
 -- -------------------------------------------------------------------------
 -- 4. מסך שכר ותגמולים היסטורי
@@ -71,7 +71,7 @@ FROM EMPLOYEE e
 JOIN PAYROLL p ON e.EmployeeID = p.EmployeeID
 ORDER BY p.PayPeriodStart DESC;
 
-![תוצאת שאילתה 4 ](Stage2\צילומי מסך\Query4.png)
+![תוצאת שאילתה 4 ](Screenshots/Query4.png)
 
 -- =========================================================================
 -- PAIRWISE EQUIVALENT QUERIES (Queries 5-8: Form A vs Form B)
@@ -93,7 +93,7 @@ FROM EMPLOYEE e
 JOIN EMPLOYEESHIFT es ON e.EmployeeID = es.EmployeeID
 ORDER BY e.EmployeeID;
 
-![תוצאת שאילתה 5א ](Stage2\צילומי מסך\Query5a.png)
+![תוצאת שאילתה 5א ](Screenshots/Query5a.png)
 
 -- Query 5b (Subquery version - Equivalent to 5a)
 SELECT 
@@ -107,7 +107,7 @@ WHERE e.EmployeeID IN (
 )
 ORDER BY e.EmployeeID;
 
-![תוצאת שאילתה 5ב ](Stage2\צילומי מסך\Query5b.png)
+![תוצאת שאילתה 5ב ](Screenshots/Query5b.png)
 
 **שאילתות 5א ו-5ב (`JOIN + DISTINCT` מול `IN Subquery`):**
 * **ההבדל:** צורה 5א מחברת את טבלת העובדים לטבלת השיבוצים (`JOIN`) ומסננת כפילויות באמצעות `DISTINCT`. צורה 5ב בודקת באמצעות תת-שאילתא (`IN`) אילו מזהי עובדים מופיעים בטבלת השיבוצים.
@@ -129,7 +129,7 @@ FROM DEPARTMENT d
 JOIN SHIFT s ON d.DepartmentID = s.DepartmentID
 ORDER BY d.DepartmentID;
 
-![תוצאת שאילתה 6א ](Stage2\צילומי מסך\Query6a.png)
+![תוצאת שאילתה 6א ](Screenshots/Query6a.png)
 
 -- Query 6b (EXISTS version - Equivalent to 6a)
 SELECT 
@@ -144,7 +144,7 @@ WHERE EXISTS (
 )
 ORDER BY d.DepartmentID;
 
-![תוצאת שאילתה 6ב ](Stage2\צילומי מסך\Query6b.png)
+![תוצאת שאילתה 6ב ](Screenshots/Query6b.png)
 
 **שאילתות 6א ו-6ב (`JOIN + DISTINCT` מול `EXISTS`):**
 * **ההבדל:** צורה 6א מבצעת חיבור מלא בין טבלת המחלקות לטבלת המשמרות ומנקה כפילויות. צורה 6ב משתמשת באופרטור `EXISTS` עם תת-שאילתא מתואמת (Correlated Subquery) שבודקת קיום של משמרת אחת לפחות לכל מחלקה.
@@ -166,7 +166,7 @@ LEFT JOIN EMPLOYEE e ON d.DepartmentID = e.DepartmentID
 GROUP BY d.DepartmentID, d.DepartmentName
 ORDER BY EmployeeCount DESC;
 
-![תוצאת שאילתה 7א ](Stage2\צילומי מסך\Query7a.png)
+![תוצאת שאילתה 7א ](Screenshots/Query7a.png)
 
 -- Query 7b (Derived Table version - Equivalent to 7a)
 SELECT 
@@ -182,7 +182,7 @@ FROM (
 ) AS dept_summary
 ORDER BY EmployeeCount DESC;
 
-![תוצאת שאילתה 7ב ](Stage2\צילומי מסך\Query7b.png)
+![תוצאת שאילתה 7ב ](Screenshots/Query7b.png)
 
 **שאילתות 7א ו-7ב (`GROUP BY` ישיר מול `Derived Table`):**
 * **ההבדל:** צורה 7א מבצעת קיבוץ (`GROUP BY`) וספירה ישירות על תוצאת ה-`LEFT JOIN`. צורה 7ב עוטפת את החישוב בטבלה נגזרת (תת-שאילתא ב-`FROM`) ומבצעת שליפה חיצונית נוספת מעליה.
@@ -207,7 +207,7 @@ JOIN TRAININGCOURSE tc ON et.CourseID = tc.CourseID
 WHERE et.Grade > 80
 ORDER BY et.Grade DESC;
 
-![תוצאת שאילתה 8א ](Stage2\צילומי מסך\Query8a.png)
+![תוצאת שאילתה 8א ](Screenshots/Query8a.png)
 
 -- Query 8b (Nested Subquery version - Equivalent to 8a)
 SELECT 
@@ -220,7 +220,7 @@ JOIN EMPLOYEETRAINING et ON e.EmployeeID = et.EmployeeID
 WHERE et.Grade > 80
 ORDER BY et.Grade DESC;
 
-![תוצאת שאילתה 8ב ](Stage2\צילומי מסך\Query8b.png)
+![תוצאת שאילתה 8ב ](Screenshots/Query8b.png)
 
 **שאילתות 8א ו-8ב (`Multi-JOIN` מול `Scalar Subquery` ב-`SELECT`):**
 * **ההבדל:** צורה 8א מחברת את שלוש הטבלאות (`EMPLOYEE`, `EMPLOYEETRAINING`, `TRAININGCOURSE`) בבת אחת באמצעות `JOIN`. צורה 8ב מחברת רק שתי טבלאות ומריצה תת-שאילתא סקלרית בתוך סעיף ה-`SELECT` כדי לשלוף את שם הקורס.
@@ -236,8 +236,8 @@ SET Status = 'On Leave'
 WHERE DepartmentID = 1 
   AND Status = 'Active';
 
-![מצב טבלת עובדים לפני עדכון 1](Stage2/צילומי מסך/UpdateEmployeeBefore.png)
-![מצב טבלת עובדים אחרי עדכון 1](Stage2/צילומי מסך/UpdateEmployeeAfter.png)
+![מצב טבלת עובדים לפני עדכון 1](Screenshots/UpdateEmployeeBefore.png)
+![מצב טבלת עובדים אחרי עדכון 1](Screenshots/UpdateEmployeeAfter.png)
 
 -- 2. מסך שכר ותגמולים - עדכון שכר ברוטו (העלאת שכר גלובלית) לתפקיד רופא
 -- * **Update Query 2 (מסך שכר ותגמולים):** מעדכן את שכר הבסיס בטבלת התפקידים (ROLE) עבור רופאים (RoleID = 2) בתוספת של 10%, ומעדכן בהתאמה את נתוני השכר הפעילים בטבלת השכר (PAYROLL).
@@ -248,8 +248,8 @@ SET p.GrossSalary = p.GrossSalary + 1000,
 WHERE e.RoleID = 2 
   AND p.PayPeriodEnd >= '2025-11-01';
 
-![מצב טבלת שכר לפני עדכון 2](Stage2/צילומי מסך/UpdatePayrollBefore.png)
-![מצב טבלת שכר אחרי עדכון 2](Stage2/צילומי מסך/UpdatePayrollAfter.png)
+![מצב טבלת שכר לפני עדכון 2](Screenshots/UpdatePayrollBefore.png)
+![מצב טבלת שכר אחרי עדכון 2](Screenshots/UpdatePayrollAfter.png)
 
 -- 3. מסך שיבוץ ולוח זמנים - דחיית/עדכון סוג משמרת למשמרות חירום בתאריך מסוים
 -- * **Update Query 3 (מסך שיבוץ משמרות):** מעדכן את סוג המשמרת ל-"Night" עבור כל המשמרות המתוכננות במחלקת הילדים UPDATE SHIFT 
@@ -257,8 +257,8 @@ SET ShiftType = 'Night'
 WHERE DepartmentID = 1 
   AND ShiftDate = (SELECT min_date FROM (SELECT MIN(ShiftDate) AS min_date FROM SHIFT WHERE DepartmentID = 1) AS tmp);
 
-![מצב טבלת משמרות לפני עדכון 3](Stage2/צילומי מסך/UpdateShiftBefore.png)
-![מצב טבלת משמרות אחרי עדכון 3](Stage2/צילומי מסך/UpdateShiftAfter.png)
+![מצב טבלת משמרות לפני עדכון 3](Screenshots/UpdateShiftBefore.png)
+![מצב טבלת משמרות אחרי עדכון 3](Screenshots/UpdateShiftAfter.png)
 
   --------------------------------------------------DELETE queries------------------------------------------------
 
@@ -267,8 +267,8 @@ DELETE FROM EMPLOYEETRAINING
 WHERE Grade < 75.00 AND EmployeeID > 0
   AND CompletionDate < '2026-01-01';
 
-![מצב טבלת הכשרות לפני מחיקה 1](Stage2/צילומי מסך/DeleteEMPLOYEETRAININGBefore.png)
-![מצב טבלת הכשרות אחרי מחיקה 1](Stage2/צילומי מסך/DeleteEMPLOYEETRAININGAfter.png)
+![מצב טבלת הכשרות לפני מחיקה 1](Screenshots/DeleteEMPLOYEETRAININGBefore.png)
+![מצב טבלת הכשרות אחרי מחיקה 1](Screenshots/DeleteEMPLOYEETRAININGAfter.png)
 
 -- 5. מסך ניהול שיבוצים - מחיקת שיבוצי משמרות היסטוריים של עובדים שאינם פעילים
 -- * **Delete Query 5 (מסך ניהול שיבוצים):** מסיר שיוכי משמרות (EMPLOYEESHIFT) ישנים עבור עובדים שסטטוס העסוקה שלהם אינו פעיל עוד במערכת (למשל "Terminated" או "Resigned").
@@ -277,16 +277,16 @@ JOIN EMPLOYEE e ON es.EmployeeID = e.EmployeeID
 WHERE e.Status NOT IN ('Active', 'On Leave')
   AND es.EmployeeID > 0;
 
-![מצב טבלת שיבוצי משמרות לפני מחיקה 2](Stage2/צילומי מסך/DeleteEMPLOYEESHIFTBefore.png)
-![מצב טבלת שיבוצי משמרות אחרי מחיקה 2](Stage2/צילומי מסך/DeleteEMPLOYEESHIFTAfter.png)
+![מצב טבלת שיבוצי משמרות לפני מחיקה 2](Screenshots/DeleteEMPLOYEESHIFTBefore.png)
+![מצב טבלת שיבוצי משמרות אחרי מחיקה 2](Screenshots/DeleteEMPLOYEESHIFTAfter.png)
 
 -- 6. מסך שכר - מחיקת היסטוריית שכר ישנה מאוד שנסגרה לפני שנים עברו
 -- * **Delete Query 6 (מסך שכר ותגמולים):** מוחק רשומות שכר ישנות מאוד (תקופות שכר שהסתיימו לפני שנת 2024) לצורך DELETE FROM PAYROLL 
 WHERE PayPeriodEnd < '2025-12-01'
   AND PayrollID > 0;
 
-![מצב טבלת שכר לפני מחיקה 3](Stage2/צילומי מסך/DeletePAYROLLBefore.png)
-![מצב טבלת שכר אחרי מחיקה 3](Stage2/צילומי מסך/DeletePAYROLLAfter.png)
+![מצב טבלת שכר לפני מחיקה 3](Screenshots/DeletePAYROLLBefore.png)
+![מצב טבלת שכר אחרי מחיקה 3](Screenshots/DeletePAYROLLAfter.png)
 
   --------------------------------------------------Constrains------------------------------------------------
 
@@ -299,7 +299,7 @@ WHERE PayPeriodEnd < '2025-12-01'
 ALTER TABLE EMPLOYEETRAINING
 ADD CONSTRAINT CHK_Grade_Range CHECK (Grade >= 0.00 AND Grade <= 100.00);
 
-![אילוץ 1 - טווח ציוני הכשרה](Stage2/צילומי מסך/ALTEREMPLOYEETRAINING.png)
+![אילוץ 1 - טווח ציוני הכשרה](Screenshots/ALTEREMPLOYEETRAINING.png)
 
 -- -------------------------------------------------------------------------
 -- אילוץ 2: סטטוס עובד תקין (CHK_Employee_Status)
@@ -309,7 +309,7 @@ ALTER TABLE EMPLOYEE
 ADD CONSTRAINT CHK_Employee_Status 
 CHECK (Status IN ('Active', 'On Leave', 'Terminated', 'Resigned'));
 
-![אילוץ 2 - סטטוס עובד תקין](Stage2/צילומי מסך/ALTEREMPLOYEE.png)
+![אילוץ 2 - סטטוס עובד תקין](Screenshots/ALTEREMPLOYEE.png)
 
 -- -------------------------------------------------------------------------
 -- אילוץ 3: שכר חיובי (CHK_Positive_Salary)
@@ -318,7 +318,7 @@ CHECK (Status IN ('Active', 'On Leave', 'Terminated', 'Resigned'));
 ALTER TABLE PAYROLL
 ADD CONSTRAINT CHK_Positive_Salary CHECK (GrossSalary > 0 AND NetSalary > 0);
 
-![אילוץ 3 - שכר חיובי](Stage2/צילומי מסך/ALTERPAYROLL.png)
+![אילוץ 3 - שכר חיובי](Screenshots/ALTERPAYROLL.png)
 
 -- =========================================================================
 -- 4. בדיקת טרנזקציות (Transactions - COMMIT & ROLLBACK)
